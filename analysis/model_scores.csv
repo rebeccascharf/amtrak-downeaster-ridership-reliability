@@ -1,0 +1,7 @@
+start_year,model,months,mae_rides,wape_pct
+2023,last_year,46,5241.8,11.014
+2023,two_year_mean,46,7198.07,15.124
+2024,last_year,34,4668.35,9.737
+2024,two_year_mean,34,4475.6,9.335
+2025,last_year,22,4953.05,10.458
+2025,two_year_mean,22,3721.23,7.857

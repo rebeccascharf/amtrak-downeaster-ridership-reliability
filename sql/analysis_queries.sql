@@ -8,7 +8,7 @@ SELECT year, COUNT(*) AS reported_months, SUM(route_ridership) AS riders,
        MIN(date) AS first_month, MAX(date) AS last_month
 FROM monthly_route_ridership GROUP BY year ORDER BY year;
 
--- Q02 | Like-for-like Jan-Oct comparison (all three years).
+-- Q02 | Like-for-like Jan-Oct comparison (full history).
 SELECT year, SUM(route_ridership) AS jan_oct_riders,
        ROUND(AVG(route_ridership),0) AS average_monthly_riders
 FROM monthly_route_ridership
@@ -38,7 +38,7 @@ SELECT * FROM v_board_budget_variance ORDER BY date;
 -- Q07 | NNEPRA monthly endpoint vs customer OTP: distinct measures, never average naively.
 SELECT date, trains_operated, end_point_otp_pct, nnepra_customer_otp_pct,
        nnepra_customer_otp_pct-end_point_otp_pct AS customer_minus_endpoint_pp
-FROM nnepra_board_monthly_operating_2026 ORDER BY date;
+FROM operations ORDER BY date;
 
 -- Q08 | FRA quarterly CUSTOMER OTP, a different reporting program and grain.
 SELECT fy_quarter, quarter_start, customer_otp_pct
@@ -73,3 +73,50 @@ SELECT cur.riders AS jan_oct_2026, prev.riders AS jan_oct_2025,
        cur.riders-prev.riders AS incremental_riders,
        ROUND(100.0*(cur.riders-prev.riders)/prev.riders,2) AS yoy_pct
 FROM y cur CROSS JOIN y prev WHERE cur.year=2026 AND prev.year=2025;
+
+-- Q13 | Show exactly when the cumulative comparison turns positive.
+SELECT * FROM v_comparison ORDER BY date;
+
+-- Q14 | Separate changes in service volume from rides per operated train.
+SELECT * FROM v_work_window ORDER BY year;
+
+-- Q15 | How much does excluding the four affected calendar months change the comparison?
+WITH windows(label,lo,hi) AS (VALUES ('Apr-Jul',4,7),('Apr-Jun',4,6),('Jan-Oct',1,10)),
+totals AS (
+ SELECT label, SUM(gain) AS change_rides, SUM(route_ridership-gain) AS base
+ FROM v_comparison JOIN windows ON month BETWEEN lo AND hi GROUP BY label
+)
+SELECT label,base,change_rides,ROUND(100.0*change_rides/base,2) AS growth_pct,
+       ROUND(100.0*change_rides/(SELECT SUM(gain) FROM v_comparison),2) AS share_of_gain_pct
+FROM totals
+UNION ALL SELECT 'Jan-Mar + Aug-Oct',SUM(route_ridership-gain),SUM(gain),
+ ROUND(100.0*SUM(gain)/SUM(route_ridership-gain),2),
+ ROUND(100.0*SUM(gain)/(SELECT SUM(gain) FROM v_comparison),2)
+FROM v_comparison WHERE month NOT BETWEEN 4 AND 7;
+
+-- Q16 | Smooth recent demand and rank each month's volume within observed year.
+SELECT * FROM v_trends ORDER BY date;
+
+-- Q17 | Nominal revenue and rides per train. Never interpret as seat utilization.
+SELECT date,trains_operated,rides_per_train,revenue_per_train,otp_gap_pp
+FROM v_service ORDER BY date;
+
+-- Q18 | Full-year seasonal distribution by month. Keep low-volume years visible.
+SELECT month, COUNT(*) AS years, MIN(route_ridership) AS low,
+ ROUND(AVG(route_ridership)) AS mean,MAX(route_ridership) AS high
+FROM monthly_route_ridership WHERE year<2026 GROUP BY month ORDER BY month;
+
+-- Q19 | Audit the passenger-mile totals against the November 2026 packet.
+WITH published(fy,miles) AS (VALUES (2025,48270709),(2026,44717975))
+SELECT fy, SUM(passenger_miles) AS monthly_sum,miles AS reported_total,
+ SUM(passenger_miles)-miles AS unresolved_difference
+FROM operations JOIN published ON fiscal_year=fy GROUP BY fy,miles HAVING COUNT(*)=12;
+
+-- Q20 | Compare alternative seasonal benchmarks using earlier observations only.
+WITH predictions AS (
+ SELECT date,route_ridership, LAG(route_ridership,1) OVER w AS prior,
+ LAG(route_ridership,2) OVER w AS earlier
+ FROM monthly_route_ridership WINDOW w AS (PARTITION BY month ORDER BY year)
+)
+SELECT date,route_ridership,prior,(prior+earlier)/2.0 AS two_year_estimate
+FROM predictions WHERE date BETWEEN '2024-01-01' AND '2026-10-01' ORDER BY date;

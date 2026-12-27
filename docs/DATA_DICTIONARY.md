@@ -1,12 +1,20 @@
-# Data dictionary and grain control
+# Data dictionary
 
-| File | Grain | Selected columns | Important guardrail |
-|---|---|---|---|
-| `monthly_route_ridership.csv` | One calendar month × year | `date`, `year`, `month`, `route_ridership` | Primary trend source; 2026 ends October |
-| `nnepra_board_monthly_operating_2026.csv` | One NNEPRA board reporting month | `board_route_ridership`, `board_ridership_budget`, `trains_operated`, `passenger_miles`, `end_point_otp_pct`, `nnepra_customer_otp_pct` | Source-specific operating values; July–June FY |
-| `fra_downeaster_quarterly_customer_otp.csv` | One FRA federal fiscal quarter | `fy_quarter`, `customer_otp_pct` | Federal FY Oct–Sep; customer OTP distinct from monthly NNEPRA |
-| `amtrak_maine_station_activity_fy2025.csv` | Maine station in FY2025 | `station_code`, `maine_station_ons_offs` | Ons+offs, not route rider totals |
-| `amtrak_fy2025_route_reference.csv` | Full Downeaster route, Amtrak FY2025 | `full_route_fy_riders`, `downeaster_full_route_customer_otp_pct` | Fiscal benchmark, distinct from 2025 calendar history |
-| `source_reconciliation_2026.csv` | Source disagreement month | `monthly_history_ridership`, `november_board_ridership`, `difference_monthly_minus_board` | Records conflicting official published numbers explicitly |
+| File | One row represents | Definition |
+|---|---|---|
+| data/monthly_route_ridership.csv | Month, Jan 2013–Oct 2026 | Calendar date is the first day. Route rides are counts. Winter is Dec–Feb, spring Mar–May, summer Jun–Aug and fall Sep–Nov. |
+| data/operations.csv | Calendar month, Jan 2024–Oct 2026 | NNEPRA fiscal year ends in June. Actual and budget are route rides. Revenue is nominal USD. Train count is operated service. Passenger miles measure aggregate distance traveled. OTP rates are percentages (0–100). |
+| data/nnepra_board_monthly_operating_2026.csv | Original 2026 board extract | Retained for the original workbook. Already included in operations.csv. Never append twice. |
+| data/service_events.csv | Dated event or report | The equipment event uses the board discussion date. |
+| data/corridor_stops.csv | Station | South-to-north order, state and approximate decimal degrees. Latitude north, longitude west negative. |
+| data/amtrak_maine_station_activity_fy2025.csv | Maine station in Amtrak FY25 | Boardings plus alightings. Only Maine stops have these counts. |
+| data/amtrak_fy2025_route_reference.csv | Amtrak fiscal year | Fiscal route passengers, route customer OTP percent and Maine station events. |
+| data/fra_downeaster_quarterly_customer_otp.csv | Federal fiscal quarter | Route customer OTP in percent, quarter order and start date. |
+| analysis/source_differences.csv | Conflicting month | Route history minus board figures. The original reconciliation is preserved under data/. |
+| analysis/service_comparison.csv | April–July window | Rides and dollars per train are ratios of totals. |
+| analysis/monthly_service.csv | Board month | Monthly operating rates. The OTP gap is customer minus endpoint, in percentage points. |
+| analysis/backtest.csv | Historical target month | Observed counts, two benchmark predictions and absolute errors in rides. |
+| analysis/outlook.csv | Unobserved scenario month | Estimates only, never used as actuals. |
+| tableau/Downeaster.csv | Calendar month | All 166 route rows. Blank operations before 2024. OTP and annual changes are fractions for percentage formatting. YearToDate and RollingYear are cumulative values. RollingQuarterMean is a trailing three-month mean. |
 
-All underlying CSV observations include a `source_url` field. Units: ridership/ons+offs are counts, ticket revenue in USD, OTP in **percentage points from 0 to 100** in CSV/SQLite, and visualized as percentages. Excel's OTP cells are stored as fractions to use Excel percentage number formatting.
+Keep monthly route, fiscal, station and quarterly tables separate. Use the date for monthly comparisons. Aggregate rides per train as SUM(BoardRides) / SUM(Trains). Avoid summing ratios or precomputed cumulative values. No prior-year change is defined when prior rides are zero or absent.

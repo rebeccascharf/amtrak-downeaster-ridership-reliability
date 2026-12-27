@@ -1,0 +1,13 @@
+stop_order,station,state,latitude,longitude,coordinate_source
+1,Boston North,MA,42.3663,-71.0622,https://en.wikipedia.org/wiki/North_Station
+2,Woburn,MA,42.5174,-71.1440,https://en.wikipedia.org/wiki/Anderson_Regional_Transportation_Center
+3,Haverhill,MA,42.7735,-71.0864,https://en.wikipedia.org/wiki/Haverhill_station_(Massachusetts)
+4,Exeter,NH,42.9811,-70.9586,https://en.wikipedia.org/wiki/Exeter_station_(New_Hampshire)
+5,Durham–UNH,NH,43.1394,-70.9410,https://en.wikipedia.org/wiki/Durham%E2%80%93UNH_station
+6,Dover,NH,43.1983,-70.8772,https://en.wikipedia.org/wiki/Dover_Transportation_Center
+7,Wells,ME,43.3207,-70.6122,https://en.wikipedia.org/wiki/Wells_Regional_Transportation_Center
+8,Saco,ME,43.4962,-70.4491,https://en.wikipedia.org/wiki/Saco_Transportation_Center
+9,Old Orchard Beach,ME,43.5144,-70.3761,https://en.wikipedia.org/wiki/Old_Orchard_Beach_station
+10,Portland,ME,43.6536,-70.2911,https://en.wikipedia.org/wiki/Portland_Transportation_Center
+11,Freeport,ME,43.8550,-70.1030,https://en.wikipedia.org/wiki/Freeport_station_(Maine)
+12,Brunswick,ME,43.9114,-69.9657,https://en.wikipedia.org/wiki/Brunswick_station_(Maine)
