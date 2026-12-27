@@ -67,7 +67,7 @@ SELECT date, fiscal_year, board_route_ridership AS actual,
        board_ridership_budget AS budget,
        board_route_ridership-board_ridership_budget AS variance_riders,
        ROUND(100.0*(board_route_ridership-board_ridership_budget) /
-             NULLIF(board_ridership_budget,0),1) AS variance_pct
+             NULLIF(board_ridership_budget,0),2) AS variance_pct
 FROM operations;
 
 CREATE VIEW IF NOT EXISTS v_ridership_source_discrepancy AS

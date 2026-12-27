@@ -41,7 +41,9 @@ def save(path,columns,rows):
     with path.open('w',encoding='utf8',newline='') as f:
         w=csv.writer(f)
         w.writerow(columns)
-        w.writerows(rows)
+        # SQLite versions differ on signed zero after ROUND. Canonicalize CSV zeros.
+        for row in rows:
+            w.writerow(0.0 if isinstance(v,float) and v==0 else v for v in row)
 
 def forecast(history,folder):
     """Backtest growing histories at a lead of one or two months.
