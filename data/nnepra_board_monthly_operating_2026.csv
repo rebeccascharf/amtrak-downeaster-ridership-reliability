@@ -1,0 +1,11 @@
+year,month,date,fiscal_year,board_route_ridership,board_ridership_budget,trains_operated,passenger_miles,end_point_otp_pct,nnepra_customer_otp_pct,ticket_revenue_usd,source_url
+2026,1,2026-01-01,2026,38023,39588,296,3364360,78,86,919662,https://www.nnepra.com/wp-content/uploads/2026/12/2026-1123-Board-Packet-FINAL.pdf
+2026,2,2026-02-01,2026,34195,40363,269,2915273,60,78,843978,https://www.nnepra.com/wp-content/uploads/2026/12/2026-1123-Board-Packet-FINAL.pdf
+2026,3,2026-03-01,2026,49025,44676,310,4337239,78,93,1221972,https://www.nnepra.com/wp-content/uploads/2026/12/2026-1123-Board-Packet-FINAL.pdf
+2026,4,2026-04-01,2026,48623,46721,300,4237772,88,93,1135554,https://www.nnepra.com/wp-content/uploads/2026/12/2026-1123-Board-Packet-FINAL.pdf
+2026,5,2026-05-01,2026,46030,44556,307,4018791,89,95,1098225,https://www.nnepra.com/wp-content/uploads/2026/12/2026-1123-Board-Packet-FINAL.pdf
+2026,6,2026-06-01,2026,50238,48819,298,4410291,90,80,1188003,https://www.nnepra.com/wp-content/uploads/2026/12/2026-1123-Board-Packet-FINAL.pdf
+2026,7,2026-07-01,2027,63374,57399,306,5634713,69,84,1545836,https://www.nnepra.com/wp-content/uploads/2026/12/2026-1123-Board-Packet-FINAL.pdf
+2026,8,2026-08-01,2027,59913,61711,308,5287042,79,90,1437332,https://www.nnepra.com/wp-content/uploads/2026/12/2026-1123-Board-Packet-FINAL.pdf
+2026,9,2026-09-01,2027,51217,50985,300,4369274,85,92,1217527,https://www.nnepra.com/wp-content/uploads/2026/12/2026-1123-Board-Packet-FINAL.pdf
+2026,10,2026-10-01,2027,58519,53350,310,5070893,63,76,1384821,https://www.nnepra.com/wp-content/uploads/2026/12/2026-1123-Board-Packet-FINAL.pdf

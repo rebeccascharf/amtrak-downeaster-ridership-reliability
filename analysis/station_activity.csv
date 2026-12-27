@@ -1,0 +1,7 @@
+station,station_code,fiscal_year,maine_station_ons_offs,source_url
+Portland,POR,2025,167342,https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/statefactsheets/MAINE25.pdf
+Brunswick,BRK,2025,82813,https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/statefactsheets/MAINE25.pdf
+Wells,WEM,2025,63093,https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/statefactsheets/MAINE25.pdf
+Saco,SAO,2025,51816,https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/statefactsheets/MAINE25.pdf
+Freeport,FRE,2025,32176,https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/statefactsheets/MAINE25.pdf
+Old Orchard Beach,ORB,2025,17494,https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/statefactsheets/MAINE25.pdf
