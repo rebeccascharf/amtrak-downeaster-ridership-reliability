@@ -2,9 +2,11 @@
 
 [![Boston North to Brunswick. Jan–Oct 2026 rides rose 10.1% vs 2025 and 1.0% vs 2024. Open the dashboard.](assets/downeaster.png)](https://rebeccascharf.github.io/amtrak-downeaster-ridership-reliability/)
 
-[**Explore the dashboard**](https://rebeccascharf.github.io/amtrak-downeaster-ridership-reliability/) · [**Tableau heatmap**](https://public.tableau.com/app/profile/rebecca.scharf/viz/AmtrakDowneasterMonthlyRidershipandSeasonality20132026/Downeasterseasonality) · [Two-page brief](docs/Downeaster_Executive_Case_Study.pdf) · [20 SQL queries](sql/analysis_queries.sql) · [Methods and sources](docs/METHODOLOGY.md) · [Validation run](https://github.com/rebeccascharf/amtrak-downeaster-ridership-reliability/actions)
+[**Explore the dashboard**](https://rebeccascharf.github.io/amtrak-downeaster-ridership-reliability/) · [**Tableau dashboard**](https://public.tableau.com/app/profile/rebecca.scharf/viz/AmtrakDowneasterMonthlyRidershipandSeasonality20132026/Operationsoverview) · [Two-page brief](docs/Downeaster_Executive_Case_Study.pdf) · [20 SQL queries](sql/analysis_queries.sql) · [Methods and sources](docs/METHODOLOGY.md) · [Validation run](https://github.com/rebeccascharf/amtrak-downeaster-ridership-reliability/actions)
 
 **Should planners treat the 2026 rebound as evidence that the route needs more capacity?** Check the busiest departures first. In April–July 2026, the Downeaster operated one more train than in the same period of 2024. The sharp comparison with 2025 coincides with a work program and an equipment constraint.
+
+**Try it in Tableau.** Hover over June 2025 in [Trains operated](https://public.tableau.com/app/profile/rebecca.scharf/viz/AmtrakDowneasterMonthlyRidershipandSeasonality20132026/Operationsoverview). The route ran 58 fewer trains than in June 2024, yet carried more riders per train. Open the [historical heatmap](https://public.tableau.com/app/profile/rebecca.scharf/viz/AmtrakDowneasterMonthlyRidershipandSeasonality20132026/Downeasterseasonality) to compare the summer peak across 14 calendar years.
 
 ## The baseline changes the answer
 
@@ -40,7 +42,7 @@ The prior-two-year monthly mean missed by **4,476 rides on average** across 34 h
 |---|---|
 | [Source tables](data/) and [dictionary](docs/DATA_DICTIONARY.md) | 166 calendar months from January 2013 through October 2026 and 34 operating months from January 2024 |
 | [SQLite database](downeaster_analytics.sqlite) and [schema](sql/schema.sql) | SQLiteStudio-ready snapshot with rolling averages, rankings, year-to-date comparisons and reconciliation views |
-| [Monthly extract for Tableau and Excel](tableau/Downeaster.csv) and [Tableau build guide](tableau/README.md) | Full 166-row model with nullable operating data and fractional rates |
+| [Monthly extract for Tableau and Excel](tableau/Downeaster.csv) and [Tableau preview and build guide](tableau/README.md) | Full 166-row model with nullable operating data and fractional rates |
 | [Original Excel workbook](Downeaster_Ridership_Executive_Analysis.xlsx) | Preserved first-release calculations for 2024–26. Use the expanded extract above for the current analysis. |
 | [Offline dashboard](dashboard/Downeaster_Interactive_Dashboard.html) | Download the HTML and open locally. Plotly runs without a server. |
 | [Version notes](CHANGELOG.md) and [refresh steps](docs/REFRESH.md) | Source selection, workflow and release checks |

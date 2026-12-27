@@ -1,8 +1,26 @@
-# Tableau companion | Monthly demand and service
+# Amtrak Downeaster | Tableau Public
 
-[View the published seasonal heatmap](https://public.tableau.com/app/profile/rebecca.scharf/viz/AmtrakDowneasterMonthlyRidershipandSeasonality20132026/Downeasterseasonality). The live Tableau view covers section 1. Sections 2 and 3 show how to recreate the service comparisons in Tableau.
+[**Operations overview**](https://public.tableau.com/app/profile/rebecca.scharf/viz/AmtrakDowneasterMonthlyRidershipandSeasonality20132026/Operationsoverview) · [**Downeaster seasonality**](https://public.tableau.com/app/profile/rebecca.scharf/viz/AmtrakDowneasterMonthlyRidershipandSeasonality20132026/Downeasterseasonality) · [Monthly data](Downeaster.csv) · [Source notes](../docs/METHODOLOGY.md)
 
-[Download the monthly extract](Downeaster.csv) and connect it as a text file. The data has one row per calendar month. The [interactive web dashboard](https://rebeccascharf.github.io/amtrak-downeaster-ridership-reliability/) uses Plotly. These instructions reproduce the core comparisons in Tableau.
+[![Four linked Tableau charts show monthly rides, trains operated, rides per train and passenger punctuality for 2024–26.](operations_overview.jpg)](https://public.tableau.com/app/profile/rebecca.scharf/viz/AmtrakDowneasterMonthlyRidershipandSeasonality20132026/Operationsoverview)
+
+## What changed in June?
+
+Hover over June 2025 in **Trains operated** to highlight June in all four charts. Compare the orange line with the blue and green lines.
+
+| June | Route rides | Trains operated | Board rides per train | Customer on-time performance |
+|---|---:|---:|---:|---:|
+| 2024 | 50,853 | 298 | 170.65 | 70% |
+| 2025 | 43,033 | 240 | 179.30 | 61% |
+| 2026 | 50,312 | 298 | 168.58 | 80% |
+
+With 58 fewer trains during the 2025 work period, June ridership fell 15.4% year over year while rides per train rose 5.1%. Planners would need seat counts and departure-level sellouts to assess crowding. The monthly figures alone cannot isolate the effect of track work.
+
+Use **Seasonality 2013–26** to see whether a summer peak is unusual. The historical view spans January 2013 through October 2026. The overview compares 34 months of operating data. The headline comparisons use January–October each year.
+
+## Recreate the two tabs
+
+Connect [Downeaster.csv](Downeaster.csv) as a text file. The separate [web dashboard](https://rebeccascharf.github.io/amtrak-downeaster-ridership-reliability/) includes the disruption analysis and additional comparisons.
 
 ## Set up the data
 
@@ -11,11 +29,19 @@
 - Keep empty cells null. There are 166 route months, of which 34 include operating measures. Exclude missing observations from calculations. May 2020 is a reported zero.
 - Keep the station and federal files separate. Joining a monthly total to each station would multiply the total.
 
-## 1. Find the seasonal peaks
+### Operations overview
+
+Filter the four line sheets to 2024–26. Put discrete calendar month on Columns and year on Color. Use the same year colors across sheets. Put one measure on Rows in each sheet, using SUM(RouteRides), SUM(Trains), AVG(RidesPerTrain) and AVG(CustomerOTP). Each year-month represents a single record. Format CustomerOTP as a percentage. For multi-month rides per train, use the weighted calculation below.
+
+Arrange the four sheets in a two-by-two grid. Add a highlight action on hover from all four sheets to all four sheets using calendar month only. Check that hovering over June highlights June in every year. Keep the headline values fixed to the same ten months in each year. Add navigation to the historical sheet and publish with tabs visible.
+
+### Downeaster seasonality
 
 Place discrete YEAR(MonthStart) on Rows and discrete MONTH(MonthStart) on Columns. Set Marks to Square. Put SUM(RouteRides) on both Color and Label. Use a sequential blue palette anchored at zero, thousands separators, and calendar order. Allow contrast between labels and marks. Leave November and December 2026 blank. The July 2026 cell should read 63,374.
 
-## 2. Compare the work season
+## Optional checks outside the published workbook
+
+### Compare the work season
 
 Filter MonthStart to 2024–26, then months April through July. Place discrete YEAR(MonthStart) on Columns and SUM(Trains) on Rows. Use bars starting at zero, with an annotation on the 2025 mark. Add the following field to Tooltip.
 
@@ -32,10 +58,8 @@ IF SUM([Trains]) > 0 THEN SUM([BoardRides]) / SUM([Trains]) END
 
 Use the ratio of sums to weight by the number of operated trains. Keep the monthly historical RouteRides series out of this calculation because the two vintages differ by 80 rides in May and June 2026 combined. Do not interpret this ratio as the percentage of seats filled.
 
-## 3. Separate train and passenger punctuality
+### Separate train and passenger punctuality
 
 Use continuous monthly MonthStart from January 2024 to October 2026. Place Measure Values on Rows. Keep AVG(CustomerOTP) and AVG(EndpointOTP) and use Measure Names for color. Label both line ends and show the month in the tooltip. Keep the view at month level because the weights for aggregating the rates are unavailable. October 2026 should show 76% customer and 63% endpoint punctuality.
 
-## Assemble and verify
-
-Place the heatmap above the two service charts. Keep the April–July filter local to the service bars. Include the [source notes](../docs/METHODOLOGY.md) and label the data cutoff. Confirm that selecting a year preserves the intended comparison windows. Validate against [the SQL outputs](../analysis/) after every refresh.
+After each refresh, compare the displayed values with the [SQL outputs](../analysis/) and update the headline, annotations and source cutoff.

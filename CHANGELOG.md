@@ -1,5 +1,9 @@
 # Version history
 
+## 2.2 · December 2026
+
+Added a Tableau operations overview with four linked monthly charts and a phone layout. The historical heatmap remains available on the second tab. Added a live preview image, a June comparison and a direct dashboard link from the web portfolio.
+
 ## 2.1 · December 2026
 
 Published the 166-month Tableau Public heatmap and linked it from the seasonal view. Added a Tableau guide with cross-checks for service and punctuality. Standardized budget variance rounding across SQLite versions.
