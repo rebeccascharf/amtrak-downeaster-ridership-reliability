@@ -1,5 +1,9 @@
 # Version history
 
+## 2.1 · December 2026
+
+Published the 166-month Tableau Public heatmap and linked it from the seasonal view. Added a Tableau guide with cross-checks for service and punctuality. Standardized budget variance rounding across SQLite versions.
+
 ## 2.0 · December 2026
 
 Expanded ridership from 34 to 166 months and operating data from 10 to 34 months. Added the 2025 work-window study, alternate baselines, geographic station view, period filters, heatmap, seasonal backtests, isolation tests, a refreshed brief and 20 SQL queries. Kept a separate Excel and Tableau input for the full dataset.

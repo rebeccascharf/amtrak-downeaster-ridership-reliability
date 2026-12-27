@@ -2,7 +2,7 @@
 
 [![Boston North to Brunswick. Jan–Oct 2026 rides rose 10.1% vs 2025 and 1.0% vs 2024. Open the dashboard.](assets/downeaster.png)](https://rebeccascharf.github.io/amtrak-downeaster-ridership-reliability/)
 
-[**Explore the dashboard**](https://rebeccascharf.github.io/amtrak-downeaster-ridership-reliability/) · [Two-page brief](docs/Downeaster_Executive_Case_Study.pdf) · [20 SQL queries](sql/analysis_queries.sql) · [Methods and sources](docs/METHODOLOGY.md) · [Validation run](https://github.com/rebeccascharf/amtrak-downeaster-ridership-reliability/actions)
+[**Explore the dashboard**](https://rebeccascharf.github.io/amtrak-downeaster-ridership-reliability/) · [**Tableau heatmap**](https://public.tableau.com/app/profile/rebecca.scharf/viz/AmtrakDowneasterMonthlyRidershipandSeasonality20132026/Downeasterseasonality) · [Two-page brief](docs/Downeaster_Executive_Case_Study.pdf) · [20 SQL queries](sql/analysis_queries.sql) · [Methods and sources](docs/METHODOLOGY.md) · [Validation run](https://github.com/rebeccascharf/amtrak-downeaster-ridership-reliability/actions)
 
 **Should planners treat the 2026 rebound as evidence that the route needs more capacity?** Check the busiest departures first. In April–July 2026, the Downeaster operated one more train than in the same period of 2024. The sharp comparison with 2025 coincides with a work program and an equipment constraint.
 

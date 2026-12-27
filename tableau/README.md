@@ -1,5 +1,7 @@
 # Tableau companion | Monthly demand and service
 
+[View the published seasonal heatmap](https://public.tableau.com/app/profile/rebecca.scharf/viz/AmtrakDowneasterMonthlyRidershipandSeasonality20132026/Downeasterseasonality). The live Tableau view covers section 1. Sections 2 and 3 show how to recreate the service comparisons in Tableau.
+
 [Download the monthly extract](Downeaster.csv) and connect it as a text file. The data has one row per calendar month. The [interactive web dashboard](https://rebeccascharf.github.io/amtrak-downeaster-ridership-reliability/) uses Plotly. These instructions reproduce the core comparisons in Tableau.
 
 ## Set up the data
