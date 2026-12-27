@@ -1,5 +1,9 @@
 # Version history
 
+## 2.3 · December 2026
+
+Added the 2025 disruptions and Maine stations tabs to Tableau Public. Added two independent extracts, a rebuild script, source reconciliation tests, linked previews and direct navigation from the portfolio.
+
 ## 2.2 · December 2026
 
 Added a Tableau operations overview with four linked monthly charts and a phone layout. The historical heatmap remains available on the second tab. Added a live preview image, a June comparison and a direct dashboard link from the web portfolio.
