@@ -40,7 +40,7 @@ The prior-two-year monthly mean missed by **4,476 rides on average** across 34 h
 |---|---|
 | [Source tables](data/) and [dictionary](docs/DATA_DICTIONARY.md) | 166 calendar months from January 2013 through October 2026 and 34 operating months from January 2024 |
 | [SQLite database](downeaster_analytics.sqlite) and [schema](sql/schema.sql) | SQLiteStudio-ready snapshot with rolling averages, rankings, year-to-date comparisons and reconciliation views |
-| [Monthly extract for Tableau and Excel](tableau/Downeaster.csv) | Full 166-row model with nullable operating data and fractional rates |
+| [Monthly extract for Tableau and Excel](tableau/Downeaster.csv) and [Tableau build guide](tableau/README.md) | Full 166-row model with nullable operating data and fractional rates |
 | [Original Excel workbook](Downeaster_Ridership_Executive_Analysis.xlsx) | Preserved first-release calculations for 2024–26. Use the expanded extract above for the current analysis. |
 | [Offline dashboard](dashboard/Downeaster_Interactive_Dashboard.html) | Download the HTML and open locally. Plotly runs without a server. |
 | [Version notes](CHANGELOG.md) and [refresh steps](docs/REFRESH.md) | Source selection, workflow and release checks |
